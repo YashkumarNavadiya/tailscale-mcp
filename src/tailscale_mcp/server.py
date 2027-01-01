@@ -77,6 +77,53 @@ TOOLS: list[dict[str, Any]] = [
                 "action"
             ]
         }
+    },
+    {
+        "name": "tailscale_routes",
+        "description": "Get or update subnet routes for a Tailscale device",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "device_id": {
+                    "type": "string"
+                },
+                "routes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            },
+            "required": [
+                "device_id"
+            ]
+        }
+    },
+    {
+        "name": "tailscale_keys",
+        "description": "List or create Tailscale auth keys",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "tailnet": {
+                    "type": "string",
+                    "default": "-"
+                }
+            }
+        }
+    },
+    {
+        "name": "tailscale_audit_logs",
+        "description": "Query Tailscale tailnet configuration audit logs",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "tailnet": {
+                    "type": "string",
+                    "default": "-"
+                }
+            }
+        }
     }
 ]
 
@@ -154,7 +201,7 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
     if method == "ping":
         return {"jsonrpc": "2.0", "id": req_id, "result": {}}
     if method == "initialize":
-        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "tailscale-mcp", "version": "0.1.1"}}}
+        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "tailscale-mcp", "version": "0.2.0"}}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
     if method == "tools/call":
