@@ -1,0 +1,65 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.YashkumarNavadiya/tailscale-mcp",
+  "title": "tailscale-mcp",
+  "description": "Token-efficient, zero-dependency MCP server for Tailscale tailnet devices, DNS, and ACLs.",
+  "repository": {
+    "url": "https://github.com/YashkumarNavadiya/tailscale-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "tailscale-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TAILSCALE_URL",
+          "description": "Base API URL (default https://api.tailscale.com/api/v2)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TAILSCALE_API_KEY",
+          "description": "Default API token/key for tailscale-mcp",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "TAILSCALE_VERIFY_SSL",
+          "description": "Verify TLS certificates (default true)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TAILSCALE_OAUTH_CLIENT_ID",
+          "description": "OAuth 2.1 + PKCE client ID for optional SSO login",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TAILSCALE_OAUTH_AUTH_URL",
+          "description": "OAuth 2.1 authorization endpoint URL",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TAILSCALE_OAUTH_TOKEN_URL",
+          "description": "OAuth 2.1 token endpoint URL",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TAILSCALE_OAUTH_TOKEN",
+          "description": "Direct OAuth Bearer token (optional)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

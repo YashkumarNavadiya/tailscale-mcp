@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tailscale-mcp"
+version = "0.1.0"
+description = "Token-efficient, zero-dependency MCP server for Tailscale tailnet devices, DNS, and ACLs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Yashkumar Navadiya"}]
+keywords = ["tailscale", "vpn", "wireguard", "mcp", "networking", "devops"]
+dependencies = []
+
+[project.scripts]
+tailscale-mcp = "tailscale_mcp.server:main"
+
+[project.urls]
+Homepage = "https://mcprush.com/yashkumarnavadiya/tailscale-mcp"
+Repository = "https://github.com/YashkumarNavadiya/tailscale-mcp"
+Issues = "https://github.com/YashkumarNavadiya/tailscale-mcp/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
