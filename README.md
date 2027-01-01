@@ -16,3 +16,5 @@ tailscale-mcp --http    # Streamable HTTP on 127.0.0.1:8000/mcp
 ## Enterprise SSO (OAuth 2.1 + PKCE) — Optional
 
 Static token auth (`TAILSCALE_API_KEY`) is the default. For SSO, set `TAILSCALE_OAUTH_CLIENT_ID`, `TAILSCALE_OAUTH_AUTH_URL`, and `TAILSCALE_OAUTH_TOKEN_URL`, then run `tailscale_oauth` with `{"action": "login"}`.
+
+<!-- mcp-name: io.github.YashkumarNavadiya/tailscale-mcp -->
