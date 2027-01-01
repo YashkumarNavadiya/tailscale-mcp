@@ -124,6 +124,129 @@ TOOLS: list[dict[str, Any]] = [
                 }
             }
         }
+    },
+    {
+        "name": "tailscale_device_ops",
+        "description": "Manage Tailscale devices: get, authorize, set_tags, delete (requires confirm=true)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "get",
+                        "authorize",
+                        "set_tags",
+                        "delete"
+                    ]
+                },
+                "device_id": {
+                    "type": "string"
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "confirm": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "action",
+                "device_id"
+            ]
+        }
+    },
+    {
+        "name": "tailscale_dns_ops",
+        "description": "Manage Tailscale search paths and split DNS config",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "get_searchpaths",
+                        "set_searchpaths",
+                        "get_split_dns"
+                    ]
+                },
+                "tailnet": {
+                    "type": "string",
+                    "default": "-"
+                },
+                "search_paths": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "tailscale_acl_ops",
+        "description": "Validate or preview Tailscale tailnet ACL policy",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "validate",
+                        "preview"
+                    ]
+                },
+                "tailnet": {
+                    "type": "string",
+                    "default": "-"
+                },
+                "acl": {
+                    "type": "object"
+                }
+            },
+            "required": [
+                "action",
+                "acl"
+            ]
+        }
+    },
+    {
+        "name": "tailscale_webhooks",
+        "description": "List, create, or delete Tailscale tailnet webhooks",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "list",
+                        "create",
+                        "delete"
+                    ]
+                },
+                "tailnet": {
+                    "type": "string",
+                    "default": "-"
+                },
+                "webhook_id": {
+                    "type": "string"
+                },
+                "payload": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
     }
 ]
 
@@ -201,7 +324,7 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
     if method == "ping":
         return {"jsonrpc": "2.0", "id": req_id, "result": {}}
     if method == "initialize":
-        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "tailscale-mcp", "version": "0.2.0"}}}
+        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "tailscale-mcp", "version": "0.3.0"}}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
     if method == "tools/call":
